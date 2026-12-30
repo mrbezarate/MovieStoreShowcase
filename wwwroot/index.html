@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Store Showcase</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="toolbar-panel" role="region" aria-label="Catalog controls">
+                <div class="toolbar-brand">Movie Store Showcase</div>
+                <div class="toolbar-control">
+                    <label for="locale-select" class="form-label toolbar-label">Language</label>
+                    <select id="locale-select" class="form-select form-select-sm"></select>
+                </div>
+                <div class="toolbar-control toolbar-seed">
+                    <label for="seed-input" class="form-label toolbar-label">Seed</label>
+                    <div class="input-group input-group-sm">
+                        <input id="seed-input" type="text" class="form-control form-control-sm" value="42" autocomplete="off" spellcheck="false">
+                        <button id="random-seed-button" type="button" class="btn btn-outline-secondary">Random</button>
+                    </div>
+                </div>
+                <div class="toolbar-control toolbar-slider">
+                    <div class="slider-header">
+                        <label for="likes-range" class="form-label toolbar-label">Likes (0-10)</label>
+                        <input id="likes-input" type="number" step="0.1" min="0" max="10" class="form-control form-control-sm toolbar-number" value="2.5" aria-label="Likes value">
+                    </div>
+                    <input id="likes-range" type="range" step="0.1" min="0" max="10" class="form-range toolbar-range" value="2.5">
+                </div>
+                <div class="toolbar-control toolbar-slider">
+                    <div class="slider-header">
+                        <label for="reviews-range" class="form-label toolbar-label">Reviews (0-10)</label>
+                        <input id="reviews-input" type="number" step="0.1" min="0" max="10" class="form-control form-control-sm toolbar-number" value="1.5" aria-label="Reviews value">
+                    </div>
+                    <input id="reviews-range" type="range" step="0.1" min="0" max="10" class="form-range toolbar-range" value="1.5">
+                </div>
+                <div class="toolbar-control toolbar-views">
+                    <span class="form-label toolbar-label">View</span>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="View mode">
+                        <button id="table-view-button" type="button" class="btn view-button-active">Table</button>
+                        <button id="gallery-view-button" type="button" class="btn btn-outline-secondary">Gallery</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="catalog-surface">
+            <div id="catalog-status" class="status-banner d-none" role="status" aria-live="polite"></div>
+            <section id="table-section" aria-label="Movies table view">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 catalog-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-index">#</th>
+                                <th scope="col">Title</th>
+                                <th scope="col" class="col-genre">Genre</th>
+                                <th scope="col" class="col-year">Year</th>
+                                <th scope="col">Director</th>
+                                <th scope="col">Actors</th>
+                                <th scope="col" class="col-count text-end">Likes</th>
+                                <th scope="col" class="col-count text-end">Reviews</th>
+                            </tr>
+                        </thead>
+                        <tbody id="movies-table-body"></tbody>
+                    </table>
+                </div>
+                <nav id="pagination-bar" class="pagination-bar" aria-label="Catalog pagination">
+                    <div id="pagination-buttons" class="btn-group btn-group-sm" role="group"></div>
+                    <div class="jump-control">
+                        <label for="jump-page-input" class="small text-secondary mb-0">Page</label>
+                        <input id="jump-page-input" type="number" min="1" step="1" class="form-control form-control-sm jump-input" value="1" aria-label="Jump to page number">
+                        <button id="jump-page-button" type="button" class="btn btn-outline-secondary btn-sm">Go</button>
+                    </div>
+                </nav>
+            </section>
+            <section id="gallery-section" class="d-none" aria-label="Movies gallery view">
+                <div id="gallery-grid" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3"></div>
+                <div id="gallery-footer" class="gallery-footer">
+                    <span id="gallery-loader" class="small text-secondary d-none">Loading more movies...</span>
+                    <button id="gallery-retry-button" type="button" class="btn btn-outline-secondary btn-sm d-none">Retry loading page</button>
+                </div>
+                <div id="gallery-sentinel" class="gallery-sentinel" aria-hidden="true"></div>
+            </section>
+        </main>
+    </div>
+    <script src="trailer-player.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
